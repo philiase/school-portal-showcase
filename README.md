@@ -1,133 +1,141 @@
 # School Portal
 
-**A school management product for South African high schools**
+**School management for South African high schools**<br>
+An independent product by [Lebuso Tsilo](https://github.com/philiase) · In development
 
-I am building School Portal to bring academic administration, classroom work, attendance, assessments and reporting into one connected system. The goal is to reduce repetitive administrative work for school staff while giving learners and families a reliable place to access their academic information.
+What happens when a teacher corrects a mark after a family has downloaded the report? Which class should a learner appear in after a mid-term transfer? I’m building School Portal around everyday questions like these, from the first attendance register of the day to the final report of the year.
 
-This repository is a public technical case study of my independent product development work. It contains selected visuals, design decisions and engineering evidence. The application and its underlying source repository remain private.
+[Product tour](#product-tour) · [Video](#video-introduction) · [Engineering case studies](#engineering-case-studies) · [Architecture](#system-architecture) · [Verification](#verification-and-development-status)
 
-**Developer:** [Lebuso Tsilo](https://github.com/philiase) · **Status:** In development; pre-production verification
+![School Admin dashboard with school totals, attendance, timetable and register shortcuts, and announcements](assets/admin-overview.png)
 
-[Product tour](#product-tour) · [Architecture](#system-architecture) · [Engineering case studies](#engineering-case-studies) · [Verification](#verification-and-development-status)
+*School Admin workspace in the running application, using fictional school records.*
 
 ## Product tour
 
-<div align="center">
-  <img src="assets/portal-overview.png" alt="School Portal overview, disconnected product preview" width="900">
-</div>
+### From assessment to report card
 
-*The desktop design preview, captured from the application without a connection to school records. [View the mobile version](assets/portal-overview-mobile.png). The preview illustrates the interface; it is not evidence that every displayed feature is implemented.*
+| Teacher review | School Admin | Guardian |
+| :---: | :---: | :---: |
+| [![Teacher reviewing saved assessment marks, including zero, exemption and absence](assets/teacher-assessment-review.png)](assets/teacher-assessment-review.png) | [![Report Card Management showing five expected reports, two released and three incomplete](assets/admin-report-workspace.png)](assets/admin-report-workspace.png) | [![Released term report showing subject percentages and achievement levels](assets/guardian-released-report.png)](assets/guardian-released-report.png) |
 
-### Admin overview
+*Screenshots from the running application, captured on 29 December 2026 using fictional school records. Names and learner identifiers are hidden. These views show different classes and stages of the workflow. Select a panel to enlarge it.*
 
-<img width="900" alt="School Admin overview showing the navigation, school totals, quick actions and announcements" src="assets/admin-overview.png" />
+1. **In the classroom.** A teacher captures marks and submits them for review. The reviewer checks the saved marks and exceptions, distinguishing a valid zero from an absence or exemption. Approval alone does not share marks with families.
+2. **At the end of term.** The school combines published assessment results using the approved subject policy. The report management workspace identifies incomplete reports and tracks approval and release separately. Here, two reports have been released and three need attention.
+3. **At home.** The learner and authorised guardians can open a released report and download a PDF. Each report includes the learner's applicable subjects and achievement levels.
 
-*The running Admin workspace, captured on 29 December 2026 using development-school records.*
+### Four workspaces
 
-### One system, four workspaces
+| Who | What they can do |
+| --- | --- |
+| **School Admin** | Manage academic years, enrolments, subject choices and teaching assignments. Plan timetables, resolve clashes and oversee report publication. |
+| **Teacher** | Take attendance, share homework and resources, capture formal marks and give practice feedback separately. |
+| **Learner** | Check the timetable, attendance and homework, read notices and access published results and reports. |
+| **Parent or guardian** | Switch between authorised learners to follow schoolwork, attendance and academic progress. |
 
-| School Admin | Teacher | Learner | Parent / Guardian |
-| --- | --- | --- | --- |
-| Academic structure, people and access, enrolments, timetables, reports and publication | Assigned classes, timetable, attendance, homework, assessments, marks and practice feedback | Timetable, attendance, homework, documents, published results and report cards | Authorised learner selection, school information, academic results and report cards |
+<details>
+<summary>School setup preview · desktop and mobile</summary>
 
-### Core product capabilities
+These design previews use no school records. They show how a school can explore the workspace before signing in.
 
-- **Academic administration:** academic years, terms, classes, subjects, dated learner enrolments, subject choices and teaching assignments.
-- **Daily school operations:** class and teacher timetables, clash checks, attendance registers, homework, notices and private PDF documents.
-- **Classroom assessment:** assessment programmes, marksheets, informal practice feedback, absences, exemptions and authorised rewrites.
-- **Results and reporting:** configurable grading policies, term and annual calculations, controlled review and publication, corrections, and protected report card downloads.
+<p align="center">
+  <a href="assets/portal-overview.png"><img width="70%" src="assets/portal-overview.png" alt="Desktop school setup preview"></a>
+  <a href="assets/portal-overview-mobile.png"><img width="18%" src="assets/portal-overview-mobile.png" alt="Mobile school setup preview"></a>
+</p>
+
+</details>
 
 ### Video introduction
 
 https://github.com/user-attachments/assets/c14abfa6-cf9d-4378-ba45-1ad217c46b03
 
-[Watch or download the School Portal overview (12 min 31 sec)](videos/school-portal-overview.mp4) · [English subtitles](videos/school-portal-overview.srt)
+[Short clip](videos/school-portal-intro.mp4) · [Full overview · 12 min 31 sec](videos/school-portal-overview.mp4) · [English subtitles](videos/school-portal-overview.srt)
 
-This narrated introduction explains the product, its roles, the system architecture and the attendance workflow. It reflects the November 2026 implementation, so the current product includes additional assessment and reporting functionality.
-
-## System architecture
-
-I chose a single application with a school-aware data model rather than separate applications for each role. The school owns its academic records; identity, membership, assigned roles and dated academic relationships determine access. This allows the product to focus on the first school without redesigning how records are separated when additional schools are introduced.
-
-```mermaid
-flowchart TD
-    A[School Admin] --> UI[Role-specific web workspaces]
-    T[Teacher] --> UI
-    L[Learner] --> UI
-    G[Parent or Guardian] --> UI
-    UI <--> APP[Next.js application and server actions]
-    APP <--> AUTH[Supabase Auth]
-    APP --> ACCESS[Verified identity and scoped permissions]
-    ACCESS <--> DB[(PostgreSQL)]
-    ACCESS <--> FILES[Private file storage]
-    DB --> HISTORY[Record history and audit events]
-```
-
-### Technology stack
-
-| Layer | Technology |
-| --- | --- |
-| Web application | Next.js App Router, React, TypeScript |
-| Interface | Tailwind CSS, shared components, Lucide icons |
-| Backend | PostgreSQL, Supabase Auth, Supabase Storage |
-| Data validation and reporting | Zod, database constraints, PDFKit |
-| Quality assurance | ESLint, TypeScript, Vitest, PGlite, Playwright and isolated Docker environments |
-
-Next.js handles the application interface and server-side operations. Supabase provides the database, authentication and file storage. Access is checked beyond the interface so that changing a workspace or request does not grant permission to another school or learner.
+The narrated tour covers the four roles, attendance and the application architecture. It was recorded in November 2026, before the latest assessment and reporting changes.
 
 ## Engineering case studies
 
-### 1. QuickRoll: reducing time spent on attendance
+### 1. QuickRoll and the daily register
 
-![QuickRoll: one class, one daily register. Decorative QR illustration, not a working code.](assets/quickroll-banner.svg)
+![QuickRoll attendance illustration with a decorative QR pattern](assets/quickroll-banner.svg)
 
-Taking attendance is repeated every school day. The aim of QuickRoll is to reduce the teacher's workload without introducing another register or creating a second source of attendance records.
+Two teachers can see the same class on the same day. If the first teacher has already marked a learner late, a scan in the next lesson must preserve that decision.
 
-```mermaid
-flowchart LR
-    START[Teacher opens daily register] --> QR[Rotating classroom QR]
-    QR --> CONFIRM[Learner signs in and confirms]
-    CONFIRM --> CHECK{Eligible and unmarked?}
-    CHECK -->|Yes| PRESENT[Record Present]
-    CHECK -->|No| KEEP[No attendance change]
-    PRESENT --> REGISTER[Existing daily register]
-    KEEP --> REGISTER
-    REGISTER --> EXCEPTIONS[Teacher handles exceptions]
-```
+QuickRoll displays a rotating QR code and a count of successful check-ins. The classroom display uses [Node QRCode](https://github.com/soldair/node-qrcode) to draw the code. School Portal verifies the signed-in learner’s eligibility and saves **Present** only if the daily register entry is blank. A missed scan leaves the entry unmarked, and the teacher can still take attendance manually.
 
-The rotating QR code provides a short-lived check-in link. The portal, not the QR display, verifies the learner and writes to the existing attendance register. A learner who is eligible and has no attendance mark is recorded as present automatically. Repeated requests do not create duplicate marks, and existing marks are not silently overwritten. Manual attendance remains available for learners without a phone or when a scan fails.
+**What I tested.** In an isolated browser exercise, all 40 learners checked in using the displayed link. All 40 marks remained after the register was reloaded. Tests also covered expired links, repeat attempts and manual corrections. Physical camera scans and teacher time savings still need classroom testing. QuickRoll is disabled by default pending pre-production verification.
 
-**Verification:** In an isolated 40-learner browser exercise, all 40 unique check-ins were saved as Present and remained present after reloading the register. Expired links, repeated requests and manual corrections were also exercised. Physical phone scans and real classroom timing have not yet been measured, so I do not claim a measured time saving. QuickRoll is currently disabled on the shared portal.
+### 2. Correcting a mark after publication
 
-### 2. Assessment and report-card integrity
-
-School reporting is more than calculating an average. Learners take different subjects, schools use different assessment programmes, and marks can change after review. An incomplete or outdated result must not be treated as an approved official report.
+A change to one mark can affect a subject result and an issued report. The school needs to know which version a reviewer approved and which version a family received.
 
 ```mermaid
 flowchart TD
-    POLICY[Approved assessment programme and policy] --> MARKS[Capture assessment marks]
-    MARKS --> CALC[Prepare subject results]
-    CALC --> REVIEW[Review exact saved results]
-    REVIEW --> PUB[Publish reviewed results]
-    PUB --> REPORT[Prepare report from applicable subjects]
-    REPORT --> APPROVE[Approve saved report]
-    APPROVE --> ISSUE[Release report]
-    ISSUE --> FAMILY[Learner and authorised guardian]
-    PUB -->|Correction| CORRECT[Hide affected release and review again]
-    CORRECT --> CALC
+    A[Capture and review marks] --> B[Publish assessment results]
+    B --> C[Calculate and review subject results]
+    C --> D[Publish subject results]
+    D --> E[Prepare a report for assigned subjects]
+    E --> F[Approve the saved version]
+    F --> G[Release by learner or class or on schedule]
+    G --> H[Learner and guardian access]
+    H -->|A published mark needs correction| I[Hide affected results and report]
+    I --> A
 ```
 
-The reporting workflow keeps captured marks, calculations and published records separate. Replaceable draft work does not silently overwrite an issued report. Corrections are recorded with their reasons and require a fresh review and publication. Incomplete subject evidence can block a report, while other eligible learners can continue through the process.
+Approval and release are separate decisions. When a correction invalidates a report, the portal blocks further access to that version and keeps its history for staff. A fresh review and release are required. A PDF already downloaded to a device cannot be recalled.
 
-**Verification:** A connected local scenario covered seven subjects, term and annual calculations, different subject choices, released report PDFs and learner/guardian access. A separate 37-learner scenario prepared 34 complete results and left three incomplete results outstanding. A 1,000-subject-result workload was also exercised across 11 classes; this was a subject-result workload, not a full annual report for 1,000 learners.
+**What I tested.** One 37-learner exercise produced 34 complete subject results and flagged three incomplete ones. In a separate rehearsal, a single confirmation approved 37 report cards, recorded 37 audit events and issued **zero** reports.
 
-### 3. School-level data isolation and access control
+### 3. One account with two responsibilities
 
-The application serves four roles, including people who hold more than one. A teacher may also be a guardian, but a teaching role must not grant access to all learners' family records.
+A teacher can also be a parent. Their teaching assignment gives them access to a class, while their guardian access applies to specific learners. Changing workspaces must preserve that distinction.
 
-I designed identity and school membership separately from the school registers and academic relationships. Each protected operation checks the relevant authority. Database row-level security and school-matching relationships provide an additional boundary. Expected record versions prevent outdated forms from overwriting newer changes, and private PDF access is checked on each download.
+I separated sign-in from school membership, teaching assignments and guardian relationships. The portal checks the relevant relationship when someone requests a record or downloads a report. Dates matter too. A transfer can change the current class list without rewriting the register a teacher used last term.
 
-The verification suite includes denied access and writes, changes in assignments and enrolment, revoked access, stale forms and publication corrections. Local checks are not a substitute for independent hosted and production security verification.
+**What I tested.** The access checks cover revoked permissions, changes in enrolment, attempts to read or change another school’s records and requests for another learner’s report.
+
+### 4. Why the annual report list timed out
+
+During a seven-subject rehearsal, the report list and publication progress view exceeded the database’s eight-second request limit. Both relied on the same work to assemble a report. The application repeatedly checked class placements and subject coverage.
+
+I grouped those checks so each report could reuse the work. Learners with multiple placements still went through the full transfer checks. I kept the original request limit and compared the report contents before and after the change.
+
+| Local measurement | Before | After |
+| --- | ---: | ---: |
+| Assemble one annual report snapshot | 1,802 ms | 102 ms |
+| Load publication progress | Timed out | 3.59 s |
+| Load the report list | Timed out | 4.84 s |
+
+The measured snapshot took **94% less time**. All eight comparison snapshots matched exactly, including transfer, elective and incomplete cases. These figures describe this local workload. The list and progress views each process more than one report.
+
+## System architecture
+
+The four workspaces share one application. This lets a teacher’s marksheet and a family’s report draw on the same academic history while enforcing different access rules.
+
+```mermaid
+flowchart TD
+    A[School Admin · Teacher · Learner · Guardian] --> B[School Portal]
+    B <--> C[Supabase Auth]
+    B --> D[School membership and permissions]
+    D --> E[(Academic records and history)]
+    D --> F[Private documents and report downloads]
+```
+
+| Area | Technology |
+| --- | --- |
+| Application and interface | Next.js, React, TypeScript, Tailwind CSS, Lucide |
+| Identity and data | Supabase Auth, PostgreSQL with row-level security, Supabase Storage |
+| Validation and reports | Zod, PDFKit |
+| Testing | Vitest, PGlite, Playwright, isolated Docker environments |
+
+## What I built and learned
+
+I work on the product from school workflows and interface design through to database design, permissions, testing and documentation. Three decisions shaped how I built it.
+
+- **Keep the teacher’s fallback simple.** If a learner has no phone, the teacher should be able to use the same register immediately.
+- **Keep the evidence behind a decision.** Two different sets of marks can produce the same percentage. The reviewer needs to know which assessments contributed to the result.
+- **Check correctness when improving speed.** A faster report is only useful if learners who changed classes still have the right subjects and results.
 
 ## Verification and development status
 
@@ -140,14 +148,8 @@ The following is recorded from the local regression on **28 December 2026**:
 | Disconnected production browser checks | 6 passed |
 | ESLint, TypeScript and production build | Passed |
 
-The product is still under development. Hosted acceptance, dependency security review and school-approved assessment/reporting rules remain necessary before production use. These test results are engineering evidence, not claims of live school adoption, commercial performance or production certification.
-
-## My contribution
-
-This is an independent software product that I am developing end to end. My work encompasses product requirements and UI decisions, systems architecture, relational data design, authentication and permissions, application workflows, testing, debugging, and technical documentation. I have worked on the entire system, from the school registration experience through to a learner's report card.
-
-The next focus is completing the remaining acceptance checks and preparing the product for a controlled first-school rollout. This showcase will evolve as the product matures.
+A separate exercise processed 1,000 subject results across 11 classes. Full annual reporting at that scale, hosted acceptance, dependency review and school confirmation of academic rules remain open before production use.
 
 ---
 
-This repository contains only selected public showcase material. No application source code, live school records, credentials or deployment configuration are included.
+This public showcase contains selected visuals and engineering findings. The School Portal application and its source repository remain private.
