@@ -39,7 +39,7 @@ This repository is a public technical case study of my independent product devel
 
 ### Video introduction
 
-[Watch the short introduction (35 seconds)](videos/school-portal-intro.mp4)
+https://github.com/user-attachments/assets/c14abfa6-cf9d-4378-ba45-1ad217c46b03
 
 [Watch or download the School Portal overview (12 min 31 sec)](videos/school-portal-overview.mp4) · [English subtitles](videos/school-portal-overview.srt)
 
