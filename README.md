@@ -39,6 +39,8 @@ This repository is a public technical case study of my independent product devel
 
 ### Video introduction
 
+[Watch the short introduction (35 seconds)](videos/school-portal-intro.mp4)
+
 [Watch or download the School Portal overview (12 min 31 sec)](videos/school-portal-overview.mp4) · [English subtitles](videos/school-portal-overview.srt)
 
 This narrated introduction explains the product, its roles, the system architecture and the attendance workflow. It reflects the November 2026 implementation, so the current product includes additional assessment and reporting functionality.
