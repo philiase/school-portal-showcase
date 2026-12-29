@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="304" viewBox="0 0 1120 304" role="img" aria-labelledby="title desc">
+  <title id="title">QuickRoll • School Portal attendance</title>
+  <desc id="desc">A decorative mosaic with an attendance tick. No code or URL is encoded.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".3">
+      <stop stop-color="#081f3a"/><stop offset=".58" stop-color="#103e77"/><stop offset="1" stop-color="#076d9d"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1120" height="304" rx="26"/></clipPath>
+    <g id="corner" fill="none" stroke="#104778" stroke-width="7" stroke-linecap="round">
+      <path d="M0 19V9Q0 0 9 0H35Q44 0 44 9V35Q44 44 35 44H9"/>
+      <circle cx="22" cy="22" r="8" fill="#00a393" stroke="none"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="304" fill="url(#sky)"/>
+    <g stroke="#91dffc" stroke-width="1.5" opacity=".22" fill="none" transform="translate(875 152) rotate(-23)">
+      <ellipse rx="228" ry="148"/><ellipse rx="264" ry="174"/><ellipse rx="300" ry="200"/><ellipse rx="336" ry="226"/>
+    </g>
+    <path d="M60 58h32" stroke="#68f0d7" stroke-width="6" stroke-linecap="round"/>
+    <g font-family="Segoe UI, Arial, sans-serif">
+      <text x="110" y="65" font-size="21" font-weight="600" letter-spacing="3.6" fill="#b9e8ff">DAILY ATTENDANCE</text>
+      <text x="53" y="172" font-size="102" font-weight="700" letter-spacing="-4" fill="white">Quick<tspan fill="#74f6d5">Roll</tspan></text>
+      <text x="60" y="239" font-size="33" fill="#e1f4ff">One class. One daily register.</text>
+    </g>
+    <g fill="#74f6d5"><circle cx="645" cy="201" r="6"/><circle cx="1052" cy="67" r="5"/><path d="M695 44l4 14 14 4-14 4-4 14-4-14-14-4 14-4Z"/></g>
+    <g transform="translate(875 152) rotate(6)">
+      <rect x="-110" y="-104" width="230" height="230" rx="28" fill="#031e48" opacity=".3"/>
+      <rect x="-115" y="-115" width="230" height="230" rx="28" fill="white"/>
+      <use href="#corner" transform="translate(-92 -92)"/><use href="#corner" transform="translate(92 -92) rotate(90)"/><use href="#corner" transform="translate(-92 92) rotate(-90)"/>
+      <path fill="#104778" d="M-93 -13h6v6h-6ZM-93 7h6v6h-6ZM-93 17h6v6h-6ZM-83 -33h6v6h-6ZM-83 -13h6v6h-6ZM-83 -3h6v6h-6ZM-83 7h6v6h-6ZM-83 17h6v6h-6ZM-83 27h6v6h-6ZM-73 -33h6v6h-6ZM-73 -23h6v6h-6ZM-73 -3h6v6h-6ZM-63 -23h6v6h-6ZM-63 -13h6v6h-6ZM-63 -3h6v6h-6ZM-53 27h6v6h-6ZM-33 -73h6v6h-6ZM-33 77h6v6h-6ZM-23 -83h6v6h-6ZM-23 -63h6v6h-6ZM-23 57h6v6h-6ZM-13 -73h6v6h-6ZM-13 47h6v6h-6ZM-13 67h6v6h-6ZM-13 87h6v6h-6ZM-3 -93h6v6h-6ZM-3 -63h6v6h-6ZM-3 47h6v6h-6ZM-3 67h6v6h-6ZM-3 87h6v6h-6ZM7 -83h6v6h-6ZM7 -53h6v6h-6ZM7 47h6v6h-6ZM7 67h6v6h-6ZM7 77h6v6h-6ZM17 -93h6v6h-6ZM17 -83h6v6h-6ZM17 -53h6v6h-6ZM17 57h6v6h-6ZM17 77h6v6h-6ZM27 -73h6v6h-6ZM27 -63h6v6h-6ZM27 77h6v6h-6ZM37 37h6v6h-6ZM37 67h6v6h-6ZM37 77h6v6h-6ZM37 87h6v6h-6ZM47 -23h6v6h-6ZM47 17h6v6h-6ZM47 27h6v6h-6ZM47 57h6v6h-6ZM47 67h6v6h-6ZM47 77h6v6h-6ZM57 -33h6v6h-6ZM57 -13h6v6h-6ZM57 -3h6v6h-6ZM57 67h6v6h-6ZM57 77h6v6h-6ZM57 87h6v6h-6ZM67 -3h6v6h-6ZM67 7h6v6h-6ZM67 17h6v6h-6ZM67 57h6v6h-6ZM77 -23h6v6h-6ZM77 -3h6v6h-6ZM77 27h6v6h-6ZM77 87h6v6h-6ZM87 -23h6v6h-6ZM87 -13h6v6h-6ZM87 17h6v6h-6ZM87 77h6v6h-6Z"/>
+      <path fill="#0078bc" d="M-93 27h6v6h-6ZM-63 7h6v6h-6ZM-33 -83h6v6h-6ZM-33 67h6v6h-6ZM-23 -93h6v6h-6ZM-13 -63h6v6h-6ZM-13 77h6v6h-6ZM17 -63h6v6h-6ZM17 47h6v6h-6ZM27 57h6v6h-6ZM27 67h6v6h-6ZM57 37h6v6h-6ZM67 87h6v6h-6ZM77 67h6v6h-6ZM87 -3h6v6h-6ZM87 7h6v6h-6ZM87 27h6v6h-6ZM87 37h6v6h-6ZM87 47h6v6h-6ZM87 67h6v6h-6Z"/>
+      <path fill="#00a393" d="M-43 -33h6v6h-6ZM7 57h6v6h-6ZM17 67h6v6h-6ZM27 -93h6v6h-6ZM27 -83h6v6h-6ZM27 87h6v6h-6ZM37 57h6v6h-6ZM57 47h6v6h-6ZM67 -13h6v6h-6Z"/>
+      <circle r="37" fill="#10396c"/>
+      <path d="M-17 1l12 12 23-26" fill="none" stroke="#74f6d5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

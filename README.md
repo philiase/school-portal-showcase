@@ -20,7 +20,7 @@ This repository is a public technical case study of my independent product devel
 
 ### Admin overview
 
-<img width="900" alt="Full School Admin dashboard showing school totals, quick actions, announcements and daily operations" src="https://github.com/user-attachments/assets/531626fb-2f76-49a4-b26e-4d67361fe1a3" />
+<img width="900" alt="Full School Admin dashboard showing school totals, quick actions, announcements and daily operations" src="assets/admin-overview.png" />
 
 *The running Admin workspace, captured on 29 December 2026 using development-school records.*
 
@@ -36,6 +36,12 @@ This repository is a public technical case study of my independent product devel
 - **Daily school operations:** class and teacher timetables, clash checks, attendance registers, homework, notices and private PDF documents.
 - **Classroom assessment:** assessment programmes, marksheets, informal practice feedback, absences, exemptions and authorised rewrites.
 - **Results and reporting:** configurable grading policies, term and annual calculations, controlled review and publication, corrections, and protected report card downloads.
+
+### Video introduction
+
+[Watch or download the School Portal overview (12 min 31 sec)](videos/school-portal-overview.mp4) · [English subtitles](videos/school-portal-overview.srt)
+
+This narrated introduction explains the product, its roles, the system architecture and the attendance workflow. It reflects the November 2026 implementation, so the current product includes additional assessment and reporting functionality.
 
 ## System architecture
 
@@ -70,6 +76,8 @@ Next.js handles the application interface and server-side operations. Supabase p
 ## Engineering case studies
 
 ### 1. QuickRoll: reducing time spent on attendance
+
+![QuickRoll: one class, one daily register. Decorative QR illustration, not a working code.](assets/quickroll-banner.svg)
 
 Taking attendance is repeated every school day. The aim of QuickRoll is to reduce the teacher's workload without introducing another register or creating a second source of attendance records.
 
