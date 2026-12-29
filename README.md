@@ -20,7 +20,7 @@ This repository is a public technical case study of my independent product devel
 
 ### Admin overview
 
-<img width="900" alt="Full School Admin dashboard showing school totals, quick actions, announcements and daily operations" src="assets/admin-overview.png" />
+<img width="900" alt="School Admin overview showing the navigation, school totals, quick actions and announcements" src="assets/admin-overview.png" />
 
 *The running Admin workspace, captured on 29 December 2026 using development-school records.*
 
