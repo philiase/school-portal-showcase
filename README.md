@@ -18,6 +18,12 @@ This repository is a public technical case study of my independent product devel
 
 *The desktop design preview, captured from the application without a connection to school records. [View the mobile version](assets/portal-overview-mobile.png). The preview illustrates the interface; it is not evidence that every displayed feature is implemented.*
 
+### Admin overview
+
+<img width="900" alt="Full School Admin dashboard showing school totals, quick actions, announcements and daily operations" src="https://github.com/user-attachments/assets/531626fb-2f76-49a4-b26e-4d67361fe1a3" />
+
+*The running Admin workspace, captured on 29 December 2026 using development-school records.*
+
 ### One system, four workspaces
 
 | School Admin | Teacher | Learner | Parent / Guardian |
@@ -102,12 +108,6 @@ flowchart TD
 ```
 
 The reporting workflow keeps captured marks, calculations and published records separate. Replaceable draft work does not silently overwrite an issued report. Corrections are recorded with their reasons and require a fresh review and publication. Incomplete subject evidence can block a report, while other eligible learners can continue through the process.
-
-<div align="center">
-  <img src="assets/sample-annual-report.png" alt="Generated annual report showing seven subjects, three term results and annual results for an isolated practice learner" width="560">
-</div>
-
-*Annual report generated during isolated verification with invented school and learner data. It includes all seven applicable subjects, term results and annual results. It is not an official school report.*
 
 **Verification:** A connected local scenario covered seven subjects, term and annual calculations, different subject choices, released report PDFs and learner/guardian access. A separate 37-learner scenario prepared 34 complete results and left three incomplete results outstanding. A 1,000-subject-result workload was also exercised across 11 classes; this was a subject-result workload, not a full annual report for 1,000 learners.
 
