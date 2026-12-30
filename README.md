@@ -3,13 +3,13 @@
 **School management for South African high schools**<br>
 An independent product by [Lebuso Tsilo](https://github.com/philiase) · In development
 
-What happens when a teacher corrects a mark after a family has downloaded the report? Which class should a learner appear in after a mid-term transfer? I’m building School Portal around everyday questions like these, from the first attendance register of the day to the final report of the year.
+What happens when a teacher corrects a mark after a family has downloaded the report? Which class should a learner appear in after a mid-term transfer? I’m building School Portal around everyday questions like these, from the first attendance register of the day to the final report of the year. The initial release is designed for one school, with school-scoped records and access from the start.
 
 [Product tour](#product-tour) · [Video](#video-introduction) · [Engineering case studies](#engineering-case-studies) · [Architecture](#system-architecture) · [Verification](#verification-and-development-status)
 
 ![School Admin dashboard with school totals, attendance, timetable and register shortcuts, and announcements](assets/admin-overview.png)
 
-*School Admin workspace in the running application, using fictional school records.*
+*School Admin workspace in the running application, using practice school records.*
 
 ## Product tour
 
@@ -19,7 +19,7 @@ What happens when a teacher corrects a mark after a family has downloaded the re
 | :---: | :---: | :---: |
 | [![Teacher reviewing saved assessment marks, including zero, exemption and absence](assets/teacher-assessment-review.png)](assets/teacher-assessment-review.png) | [![Report Card Management showing five expected reports, two released and three incomplete](assets/admin-report-workspace.png)](assets/admin-report-workspace.png) | [![Released term report showing subject percentages and achievement levels](assets/guardian-released-report.png)](assets/guardian-released-report.png) |
 
-*Screenshots from the running application, captured on 29 December 2026 using fictional school records. Names and learner identifiers are hidden. These views show different classes and stages of the workflow. Select a panel to enlarge it.*
+*Screenshots from the running application, captured on 29 December 2026 using practice school records. Names and learner identifiers are hidden. These views show different classes and stages of the workflow. Select a panel to enlarge it.*
 
 1. **In the classroom.** A teacher captures marks and submits them for review. The reviewer checks the saved marks and exceptions, distinguishing a valid zero from an absence or exemption. Approval alone does not share marks with families.
 2. **At the end of term.** The school combines published assessment results using the approved subject policy. The report management workspace identifies incomplete reports and tracks approval and release separately. Here, two reports have been released and three need attention.
@@ -29,7 +29,7 @@ What happens when a teacher corrects a mark after a family has downloaded the re
 
 | Who | What they can do |
 | --- | --- |
-| **School Admin** | Manage academic years, enrolments, subject choices and teaching assignments. Plan timetables, resolve clashes and oversee report publication. |
+| **School Admin** | Manage school access, academic years, enrolments, subject choices and teaching assignments. Plan timetables, oversee report publication and communicate with the school. |
 | **Teacher** | Take attendance, share homework and resources, capture formal marks and give practice feedback separately. |
 | **Learner** | Check the timetable, attendance and homework, read notices and access published results and reports. |
 | **Parent or guardian** | Switch between authorised learners to follow schoolwork, attendance and academic progress. |
@@ -45,6 +45,12 @@ These design previews use no school records. They show how a school can explore 
 </p>
 
 </details>
+
+### School communication
+
+The portal now has a notification bell and a private inbox for school and class announcements. Each workspace has its own read state, with current access checked when a notice is opened. People can manage optional class alerts without losing access to the underlying announcement.
+
+The next communication increment covers notices from homework, documents, attendance exceptions and academic workflows. That work is under review. External email is disabled; real delivery requires separate provider and school acceptance checks.
 
 ### Video introduction
 
@@ -109,6 +115,14 @@ I grouped those checks so each report could reuse the work. Learners with multip
 
 The measured snapshot took **94% less time**. All eight comparison snapshots matched exactly, including transfer, elective and incomplete cases. These figures describe this local workload. The list and progress views each process more than one report.
 
+### 5. Keeping a new notice unread
+
+A person can open their inbox just as a teacher publishes a notice. If the person then marks everything as read, the new notice must not disappear unread from the bell. Comparing timestamps alone is unsafe: a publication may begin earlier but finish after the inbox was loaded.
+
+I used a school-scoped publication sequence that advances with the transaction creating the notice. The inbox records the latest publication it has actually seen. Marking all as read acknowledges notices only up to that point. A later successful publication remains unread.
+
+**What I tested.** I verified the timing conflict using separate PostgreSQL connections: a notice started earlier but committed after the inbox was loaded. The recipient marked the original notices as read and the later notice remained unread. The tests also cover rollback, repeat acknowledgements, role separation and loss of access. Notification counts and current access are checked independently for each workspace.
+
 ## System architecture
 
 The four workspaces share one application. This lets a teacher’s marksheet and a family’s report draw on the same academic history while enforcing different access rules.
@@ -139,16 +153,22 @@ I work on the product from school workflows and interface design through to data
 
 ## Verification and development status
 
-The following is recorded from the local regression on **28 December 2026**:
+The following results are from development verification on **30 December 2026**, with the browser totals from their stated test runs:
 
 | Verification | Result |
 | --- | --- |
-| Automated test suite | 1,156 passed across 90 test files |
-| Isolated interaction browser checks | 132 passed |
-| Disconnected production browser checks | 6 passed |
+| Automated test suite | 1,182 passed across 90 test files |
+| Clean-install dependency audit | No reported vulnerabilities at the time of the check |
 | ESLint, TypeScript and production build | Passed |
+| GitHub Actions | Both CI jobs passed, including Chromium end-to-end checks |
+| Isolated interaction browser checks | 143 passed in a separate regression on 30 December |
+| Disconnected production browser checks | 6 passed on 28 December |
 
-A separate exercise processed 1,000 subject results across 11 classes. Full annual reporting at that scale, hosted acceptance, dependency review and school confirmation of academic rules remain open before production use.
+A separate exercise processed 1,000 subject results across 11 classes. These are development and isolated test results, not evidence of live school deployment. Connected acceptance, representative annual reporting workloads and school confirmation of academic rules remain open.
+
+### Preparing for the first school
+
+Production preparation now includes an operations and recovery guide, data-retention and academic-year rollover procedures, a school onboarding guide, and a consolidated readiness checklist. Before any real school records are introduced, the portal needs a separate production environment, verified backup restoration, reliable account recovery, approved privacy arrangements and school acceptance. QuickRoll and external email remain disabled until their respective pilots are verified.
 
 ---
 
